@@ -1,0 +1,29 @@
+{
+  "name": "screen-recorder-tool",
+  "version": "1.0.0",
+  "description": "A screen recording tool based on Electron + Vue 3",
+  "type": "module",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "dev:vue": "vite",
+    "dev:electron": "vite --config vite.config.electron-only.js",
+    "dev": "concurrently \"npm run dev:vue\" \"npm run dev:electron\"",
+    "build": "vite build && vite --config vite.config.electron-only.js build && electron-builder",
+    "preview": "vite preview",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "electron": "^27.0.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.5.0",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^9.2.1",
+    "electron-builder": "^24.6.4",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "vite": "^4.4.5",
+    "vite-plugin-electron": "^0.29.0"
+  }
+}
